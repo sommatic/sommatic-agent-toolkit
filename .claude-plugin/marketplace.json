@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "sommatic",
+  "owner": {
+    "name": "Sommatic",
+    "url": "https://sommatic.ai"
+  },
+  "metadata": {
+    "description": "Official Sommatic AI plugins for Claude Code.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "sommatic",
+      "source": "./plugins/claude",
+      "description": "Build on Sommatic AI from its documentation: skills for workflows, nodes, expressions, Git Sync and the API, plus the docs MCP server at https://docs.sommatic.ai/mcp.",
+      "category": "development",
+      "homepage": "https://docs.sommatic.ai/en/agents/"
+    }
+  ]
+}

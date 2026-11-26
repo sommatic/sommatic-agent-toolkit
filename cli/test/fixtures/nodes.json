@@ -1,0 +1,354 @@
+{
+  "source": {
+    "commit": "31e874b",
+    "dirty": true
+  },
+  "total": 3,
+  "families": [
+    {
+      "id": "ai",
+      "count": 45
+    },
+    {
+      "id": "flow",
+      "count": 9
+    }
+  ],
+  "nodes": [
+    {
+      "slug": "ai.classify",
+      "name": "Classify Text",
+      "family": "ai",
+      "category": "ai",
+      "version": "1.0.0",
+      "description": "Categorizes input text into one of a predefined set of labels.\n\n  This operator uses Zero-Shot Classification or a fine-tuned model to determine the intent, sentiment, or topic of the text.\n\n  **Use Cases:**\n  - **Support Routing:** Tagging emails as 'Billing', 'Tech Support', or 'Feature Request'.\n  - **Sentiment Analysis:** Labeling checks as 'Positive', 'Negative', 'Neutral'.\n  - **Spam Detection:** Filtering content.",
+      "status": "partial",
+      "statusNote": "On success the worker returns no port, so the engine follows `out`, which this node does not declare: an edge drawn from its success port never fires. Until it is fixed, do not chain nodes after its success path.",
+      "honorsRetries": false,
+      "tags": [
+        "ai",
+        "classifier",
+        "tagging"
+      ],
+      "capabilities": [
+        "ai",
+        "classification",
+        "nlp"
+      ],
+      "executionMode": "async",
+      "isStateful": false,
+      "hasExecutionSettings": true,
+      "config": [
+        {
+          "name": "labels",
+          "title": "Target Labels",
+          "type": "array",
+          "description": "List of categories to classify against.",
+          "required": false,
+          "default": null,
+          "enum": null,
+          "format": null,
+          "acceptsExpression": false,
+          "widget": null,
+          "showWhen": null,
+          "items": "string",
+          "fields": []
+        },
+        {
+          "name": "llm_provider_id",
+          "title": "LLM Provider",
+          "type": "string",
+          "description": "The `id` of a `LlmProviderModel` record (e.g. `wf-llm-provider-*`). The orchestrator delegates to the backend: `POST /cognitive-infrastructure/cognitive-assets/llm-provider/invoke` for sync mode, or `POST /chat/conversation/execute/stream-ephemeral` (SSE) for stream mode. The backend resolves endpoint + api-key + deployment from the record and routes to the correct adapter.",
+          "required": false,
+          "default": null,
+          "enum": null,
+          "format": null,
+          "acceptsExpression": false,
+          "widget": "llm-provider-picker",
+          "showWhen": null,
+          "items": null,
+          "fields": []
+        },
+        {
+          "name": "invocation_mode",
+          "title": "Invocation Mode",
+          "type": "string",
+          "description": "Transport for the LLM call. `sync` blocks until the full response arrives. `stream` consumes tokens via SSE (required for long generations). Default `sync`.",
+          "required": false,
+          "default": "sync",
+          "enum": [
+            "sync",
+            "stream"
+          ],
+          "format": null,
+          "acceptsExpression": false,
+          "widget": null,
+          "showWhen": null,
+          "items": null,
+          "fields": []
+        },
+        {
+          "name": "timeout_ms",
+          "title": "Timeout (ms)",
+          "type": "integer",
+          "description": "Maximum time to wait for the invocation to complete (or idle timeout between chunks in stream mode). Default 30000 for sync, 600000 for stream.",
+          "required": false,
+          "default": null,
+          "enum": null,
+          "format": null,
+          "acceptsExpression": false,
+          "widget": null,
+          "showWhen": null,
+          "items": null,
+          "fields": []
+        }
+      ],
+      "inputs": [
+        {
+          "name": "text",
+          "title": null,
+          "type": "string",
+          "description": "Content to classify.",
+          "required": true,
+          "default": null,
+          "enum": null,
+          "format": null,
+          "acceptsExpression": false,
+          "widget": null,
+          "showWhen": null,
+          "items": null,
+          "fields": []
+        }
+      ],
+      "outputs": [
+        {
+          "name": "label",
+          "title": null,
+          "type": "string",
+          "description": "The best matching category.",
+          "required": false,
+          "default": null,
+          "enum": null,
+          "format": null,
+          "acceptsExpression": false,
+          "widget": null,
+          "showWhen": null,
+          "items": null,
+          "fields": []
+        },
+        {
+          "name": "confidence",
+          "title": null,
+          "type": "number",
+          "description": "Score (0-1).",
+          "required": false,
+          "default": null,
+          "enum": null,
+          "format": null,
+          "acceptsExpression": false,
+          "widget": null,
+          "showWhen": null,
+          "items": null,
+          "fields": []
+        }
+      ],
+      "ports": [
+        {
+          "id": "success",
+          "label": "Classified",
+          "description": "",
+          "isDefault": true
+        },
+        {
+          "id": "error",
+          "label": "Error",
+          "description": "",
+          "isDefault": false
+        }
+      ],
+      "requiredResources": []
+    },
+    {
+      "slug": "flow.if",
+      "name": "If Condition",
+      "family": "flow",
+      "category": "flow",
+      "version": "1.0.0",
+      "description": "Evaluates a boolean condition against the input payload to bifurcate the execution flow.\n\n  This operator functions as a gateway that routes execution to either the 'true' or 'false' port based on the result of the configured expression. It supports two evaluation modes: the Sommatic Expression Engine ({{ }} syntax, full JavaScript via vm.Script) as the primary engine, and raw JSONata as a simpler fallback for expressions entered without {{ }}.\n\n  **Behavior:**\n  - If the expression evaluates to a truthy value, execution proceeds through the 'true' port.\n  - If the expression evaluates to a falsy value, execution proceeds through the 'false' port.\n  - If 'treat_missing_as' is set to true and the expression yields undefined/null, it is treated as false.",
+      "status": "available",
+      "statusNote": null,
+      "honorsRetries": false,
+      "tags": [
+        "logic",
+        "condition",
+        "branch",
+        "control-flow"
+      ],
+      "capabilities": [
+        "branching",
+        "logic",
+        "expression-engine",
+        "jsonata"
+      ],
+      "executionMode": "sync",
+      "isStateful": false,
+      "hasExecutionSettings": true,
+      "config": [
+        {
+          "name": "expr",
+          "title": "Condition Expression",
+          "type": "string",
+          "description": "An expression that must evaluate to a boolean. Wrap it in {{ }} to use the Sommatic Expression Engine (JavaScript) with variables like $json, $input or $(\"Node Name\"), e.g. {{ $json.age >= 18 }} or {{ $json.status === \"active\" }}. Without {{ }} the text is evaluated as JSONata against the payload, where fields are referenced directly: age >= 18 or status = \"active\". $json is not bound in JSONata, so $json.age >= 18 without {{ }} always evaluates to false.",
+          "required": true,
+          "default": null,
+          "enum": null,
+          "format": "expression",
+          "acceptsExpression": true,
+          "widget": null,
+          "showWhen": null,
+          "items": null,
+          "fields": []
+        },
+        {
+          "name": "treat_missing_as",
+          "title": "Treat Missing as False",
+          "type": "boolean",
+          "description": "If enabled, undefined or null results from the expression will automatically route to the False port instead of throwing an error.",
+          "required": false,
+          "default": false,
+          "enum": null,
+          "format": null,
+          "acceptsExpression": false,
+          "widget": null,
+          "showWhen": null,
+          "items": null,
+          "fields": []
+        }
+      ],
+      "inputs": [
+        {
+          "name": "payload",
+          "title": null,
+          "type": "object",
+          "description": "",
+          "required": false,
+          "default": null,
+          "enum": null,
+          "format": null,
+          "acceptsExpression": false,
+          "widget": null,
+          "showWhen": null,
+          "items": null,
+          "fields": []
+        }
+      ],
+      "outputs": [
+        {
+          "name": "payload",
+          "title": null,
+          "type": "object",
+          "description": "",
+          "required": false,
+          "default": null,
+          "enum": null,
+          "format": null,
+          "acceptsExpression": false,
+          "widget": null,
+          "showWhen": null,
+          "items": null,
+          "fields": []
+        }
+      ],
+      "ports": [
+        {
+          "id": "true",
+          "label": "True",
+          "description": "Active when expression is true.",
+          "isDefault": true
+        },
+        {
+          "id": "false",
+          "label": "False",
+          "description": "Active when expression is false.",
+          "isDefault": false
+        },
+        {
+          "id": "error",
+          "label": "Error",
+          "description": "Active when expression evaluation fails.",
+          "isDefault": false
+        }
+      ],
+      "requiredResources": []
+    },
+    {
+      "slug": "flow.try",
+      "name": "Try / Catch",
+      "family": "flow",
+      "category": "flow",
+      "version": "1.0.0",
+      "description": "Defines a scope for error handling.\n\n  This operator marks the beginning of a \"Try\" block. Any errors occurring in the downstream nodes connected to the 'do' port will be caught and routed to the corresponding \"Catch\" handler (structurally defined in the workflow graph).\n\n  **Behavior:**\n  - **Normal Flow:** Passes payload to 'do'.\n  - **Error Scoping:** The engine registers this node as the error handler for its children.\n  - **Catch:** Errors in children trigger the configured 'Catch' operator (if any).\n\n  **Use Cases:**\n  - Wrapping a risky API call.\n  - Implementing \"Compensating Transactions\" for a specific step.\n  - Graceful degradation (fallback logic).",
+      "status": "available",
+      "statusNote": null,
+      "honorsRetries": false,
+      "tags": [
+        "error",
+        "try",
+        "catch",
+        "scope"
+      ],
+      "capabilities": [
+        "error-handling",
+        "scope",
+        "try-catch"
+      ],
+      "executionMode": "sync",
+      "isStateful": false,
+      "hasExecutionSettings": false,
+      "config": [],
+      "inputs": [
+        {
+          "name": "payload",
+          "title": null,
+          "type": "object",
+          "description": "",
+          "required": false,
+          "default": null,
+          "enum": null,
+          "format": null,
+          "acceptsExpression": false,
+          "widget": null,
+          "showWhen": null,
+          "items": null,
+          "fields": []
+        }
+      ],
+      "outputs": [
+        {
+          "name": "payload",
+          "title": null,
+          "type": "object",
+          "description": "",
+          "required": false,
+          "default": null,
+          "enum": null,
+          "format": null,
+          "acceptsExpression": false,
+          "widget": null,
+          "showWhen": null,
+          "items": null,
+          "fields": []
+        }
+      ],
+      "ports": [
+        {
+          "id": "do",
+          "label": "Do",
+          "description": "Start of the Try block.",
+          "isDefault": true
+        }
+      ],
+      "requiredResources": []
+    }
+  ]
+}

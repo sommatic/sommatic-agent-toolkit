@@ -1,0 +1,435 @@
+{
+  "source": {
+    "commit": "31e874b",
+    "dirty": true
+  },
+  "api": {
+    "groups": [
+      {
+        "id": "input-data",
+        "title": {
+          "en": "Input Data",
+          "es": "Input Data",
+          "zh": "Input Data"
+        },
+        "summary": {
+          "en": "The data that reached the current node.",
+          "es": "Los datos que llegaron al nodo actual.",
+          "zh": "到达当前节点的数据。"
+        },
+        "entries": [
+          {
+            "id": "json",
+            "name": "$json",
+            "kind": "variable",
+            "signature": "$json",
+            "type": "object",
+            "summary": {
+              "en": "The input of the current node.",
+              "es": "La entrada del nodo actual.",
+              "zh": "当前节点的输入。"
+            },
+            "description": {
+              "en": "The output of the node that routed to the current one. For the first node after a trigger, it is what the trigger delivered: a webhook trigger delivers the request as `{ body, headers, query, method }`. When several branches join into one node, `$json` is the output of the branch that arrived last; the [`flow.join`](/en/nodes/flow.join/) node is the way to combine branches.\n\n`$json` changes from node to node. To read something from a node further back, use [`$('Node label')`](/en/expressions/reference/node-reference/#node-accessor).",
+              "es": "La salida del nodo que enrutó hacia el actual. Para el primer nodo después de un disparador, es lo que entregó el disparador: un disparador webhook entrega la solicitud como `{ body, headers, query, method }`. Cuando varias ramas se unen en un nodo, `$json` es la salida de la última rama en llegar; para combinar ramas está el nodo [`flow.join`](/es/nodes/flow.join/).\n\n`$json` cambia de un nodo a otro. Para leer algo de un nodo más atrás, usa [`$('Node label')`](/es/expressions/reference/node-reference/#node-accessor).",
+              "zh": "路由到当前节点的那个节点的输出。对于触发器之后的第一个节点，它就是触发器交付的内容：webhook 触发器以 `{ body, headers, query, method }` 的形式交付请求。多个分支汇入同一节点时，`$json` 是最后到达的分支的输出；要合并分支，请使用 [`flow.join`](/zh/nodes/flow.join/) 节点。\n\n`$json` 随节点而变。要读取更靠前的节点的数据，请使用 [`$('Node label')`](/zh/expressions/reference/node-reference/#node-accessor)。"
+            },
+            "examples": [
+              {
+                "code": "{{ $json.body.email }}"
+              },
+              {
+                "code": "{{ $json.body.items.length }}"
+              },
+              {
+                "code": "{{ $json.headers['content-type'] }}"
+              },
+              {
+                "code": "{{ $json.body.customer?.phone }}",
+                "title": {
+                  "en": "A field that may be missing: optional chaining returns undefined instead of failing.",
+                  "es": "Un campo que puede faltar: el encadenamiento opcional devuelve undefined en lugar de fallar.",
+                  "zh": "可能缺失的字段：可选链返回 undefined，而不是报错。"
+                }
+              }
+            ],
+            "errors": [
+              {
+                "message": "Cannot read properties of undefined (reading '<field>')",
+                "cause": {
+                  "en": "A step of the path does not exist, for example `$json.body.customer.phone.number` when `phone` is missing. Use optional chaining (`?.`) or `$ifEmpty`.",
+                  "es": "Un paso de la ruta no existe, por ejemplo `$json.body.customer.phone.number` cuando falta `phone`. Usa encadenamiento opcional (`?.`) o `$ifEmpty`.",
+                  "zh": "路径中的某一级不存在，例如缺少 `phone` 时读取 `$json.body.customer.phone.number`。请使用可选链（`?.`）或 `$ifEmpty`。"
+                }
+              }
+            ],
+            "jsonata": {
+              "code": "$$json.body.email",
+              "note": {
+                "en": "Or the field names directly: JSONata reads the input as its context (body.email).",
+                "es": "O los nombres de los campos directamente: JSONata lee la entrada como su contexto (body.email).",
+                "zh": "也可以直接写字段名：JSONata 将输入作为其上下文（body.email）。"
+              }
+            },
+            "source": "Sommatic AI expression engine"
+          }
+        ]
+      },
+      {
+        "id": "node-reference",
+        "title": {
+          "en": "Node Reference",
+          "es": "Node Reference",
+          "zh": "Node Reference"
+        },
+        "summary": {
+          "en": "The output of any node that already ran in this execution, the previous node and the entry point of a chained workflow.",
+          "es": "La salida de cualquier nodo que ya corrió en esta ejecución, el nodo anterior y el punto de entrada de un workflow encadenado.",
+          "zh": "本次运行中任何已执行节点的输出、上一个节点，以及串联工作流的入口点。"
+        },
+        "entries": [
+          {
+            "id": "node-accessor",
+            "name": "$('Node label')",
+            "kind": "function",
+            "signature": "$(label)",
+            "type": "NodeAccessor",
+            "summary": {
+              "en": "The output of an earlier node, found by its label.",
+              "es": "La salida de un nodo anterior, encontrado por su etiqueta.",
+              "zh": "之前某个节点的输出，按标签查找。"
+            },
+            "description": {
+              "en": "`$` is a function. It takes the label of a node (the name shown on the canvas) and returns an accessor to the output that node produced in this execution. A node without a label is found by its `node_id`. Only nodes that already ran have an output; for any other name, the accessor still exists and returns an empty item, so a read gives `undefined` instead of an error.\n\nThe lookup is by text: renaming a node breaks every expression that reads it, and when two nodes share a label the one placed later in the workflow wins. Give nodes short, stable, unique labels.",
+              "es": "`$` es una función. Recibe la etiqueta de un nodo (el nombre que se ve en el lienzo) y devuelve un accesor a la salida que ese nodo produjo en esta ejecución. Un nodo sin etiqueta se encuentra por su `node_id`. Solo los nodos que ya corrieron tienen salida; para cualquier otro nombre, el accesor existe igual y devuelve un ítem vacío, así que una lectura da `undefined` en lugar de un error.\n\nLa búsqueda es por texto: renombrar un nodo rompe todas las expresiones que lo leen, y cuando dos nodos comparten etiqueta gana el que está más adelante en el workflow. Dale a tus nodos etiquetas cortas, estables y únicas.",
+              "zh": "`$` 是一个函数。它接收节点的标签（画布上显示的名称），返回一个访问器，指向该节点在本次运行中产生的输出。没有标签的节点按其 `node_id` 查找。只有已执行的节点才有输出；对于其他名称，访问器依然存在并返回空条目，因此读取结果为 `undefined`，而不会报错。\n\n查找按文本进行：重命名节点会使所有读取它的表达式失效；两个节点标签相同时，以工作流中位置靠后的那个为准。请为节点设置简短、稳定且唯一的标签。"
+            },
+            "params": [
+              {
+                "name": "label",
+                "type": "string",
+                "optional": false,
+                "description": {
+                  "en": "The node's label, exactly as written (case and spaces count). Its `node_id` when it has no label.",
+                  "es": "La etiqueta del nodo, tal como está escrita (cuentan las mayúsculas y los espacios). Su `node_id` cuando no tiene etiqueta.",
+                  "zh": "节点的标签，须与原文完全一致（区分大小写和空格）。节点没有标签时，传入其 `node_id`。"
+                }
+              }
+            ],
+            "returns": {
+              "type": "NodeAccessor",
+              "description": {
+                "en": "An object with the members below.",
+                "es": "Un objeto con los miembros que siguen.",
+                "zh": "包含以下成员的对象。"
+              }
+            },
+            "members": [
+              {
+                "name": "item",
+                "signature": "$('X').item",
+                "type": "{ json }",
+                "description": {
+                  "en": "The node's output as an item: `item.json` is what the node returned. `{ json: {} }` when the node did not run.",
+                  "es": "La salida del nodo como ítem: `item.json` es lo que el nodo devolvió. `{ json: {} }` cuando el nodo no corrió.",
+                  "zh": "以条目形式表示的节点输出：`item.json` 即节点的返回内容。节点未执行时为 `{ json: {} }`。"
+                }
+              },
+              {
+                "name": "first()",
+                "signature": "$('X').first()",
+                "type": "{ json }",
+                "description": {
+                  "en": "Same as `.item`.",
+                  "es": "Igual que `.item`.",
+                  "zh": "与 `.item` 相同。"
+                }
+              },
+              {
+                "name": "last()",
+                "signature": "$('X').last()",
+                "type": "{ json }",
+                "description": {
+                  "en": "Same as `.item` (a node produces one item).",
+                  "es": "Igual que `.item` (un nodo produce un solo ítem).",
+                  "zh": "与 `.item` 相同（一个节点只产生一个条目）。"
+                }
+              },
+              {
+                "name": "all()",
+                "signature": "$('X').all()",
+                "type": "list",
+                "description": {
+                  "en": "A list with the node's item, or an empty list when the node did not run.",
+                  "es": "Una lista con el ítem del nodo, o una lista vacía cuando el nodo no corrió.",
+                  "zh": "包含该节点条目的列表；节点未执行时为空列表。"
+                }
+              },
+              {
+                "name": "params",
+                "signature": "$('X').params",
+                "type": "object",
+                "reserved": true,
+                "description": {
+                  "en": "Reserved: the configuration of that node is not exposed; always `{}`.",
+                  "es": "Reservado: la configuración de ese nodo no se expone; siempre `{}`.",
+                  "zh": "保留：不暴露该节点的配置；始终为 `{}`。"
+                }
+              },
+              {
+                "name": "context",
+                "signature": "$('X').context",
+                "type": "object",
+                "reserved": true,
+                "description": {
+                  "en": "Reserved: always `{}`.",
+                  "es": "Reservado: siempre `{}`.",
+                  "zh": "保留：始终为 `{}`。"
+                }
+              },
+              {
+                "name": "isExecuted",
+                "signature": "$('X').isExecuted",
+                "type": "boolean",
+                "description": {
+                  "en": "`true` when the node already ran in this execution.",
+                  "es": "`true` cuando el nodo ya corrió en esta ejecución.",
+                  "zh": "节点已在本次运行中执行时为 `true`。"
+                }
+              }
+            ],
+            "examples": [
+              {
+                "code": "{{ $('Normalize input').item.json.correlation_id }}"
+              },
+              {
+                "code": "{{ $('Webhook Receiver').item.json.body.email }}",
+                "title": {
+                  "en": "The webhook body, from any node further down the graph.",
+                  "es": "El cuerpo del webhook, desde cualquier nodo más abajo en el grafo.",
+                  "zh": "在图中任意下游节点读取 webhook 的请求体。"
+                }
+              },
+              {
+                "code": "{{ $('Classify').item.json.confidence >= 0.8 }}"
+              },
+              {
+                "code": "{{ $('Approval').isExecuted }}",
+                "title": {
+                  "en": "A node on another branch, or not reached yet.",
+                  "es": "Un nodo de otra rama, o al que todavía no se llega.",
+                  "zh": "位于另一分支或尚未到达的节点。"
+                }
+              },
+              {
+                "code": "{{ $('Approval').item.json.decision }}",
+                "title": {
+                  "en": "Reading a node that did not run gives undefined, not an error.",
+                  "es": "Leer un nodo que no corrió da undefined, no un error.",
+                  "zh": "读取未执行的节点得到 undefined，而不是报错。"
+                }
+              },
+              {
+                "code": "{{ $('Classify').all().length }}"
+              }
+            ],
+            "notes": [
+              {
+                "en": "The node's output is exactly what it returned through its port (`data` of the envelope), not the envelope itself: `$('X').item.json.ok` does not exist.",
+                "es": "La salida del nodo es exactamente lo que devolvió por su puerto (el `data` del sobre), no el sobre en sí: `$('X').item.json.ok` no existe.",
+                "zh": "节点的输出就是它通过端口返回的内容（信封中的 `data`），而非信封本身：`$('X').item.json.ok` 并不存在。"
+              },
+              {
+                "en": "A node on a branch that did not run is not an error. Check `.isExecuted` when the difference matters, for example after a `flow.if`.",
+                "es": "Un nodo en una rama que no corrió no es un error. Revisa `.isExecuted` cuando la diferencia importe, por ejemplo después de un `flow.if`.",
+                "zh": "位于未执行分支上的节点不算错误。需要区分时请检查 `.isExecuted`，例如在 `flow.if` 之后。"
+              }
+            ],
+            "jsonata": {
+              "code": null,
+              "note": {
+                "en": "Not available: $ and $$ mean the context in JSONata. Read the node in a JavaScript expression instead.",
+                "es": "No disponible: en JSONata, $ y $$ significan el contexto. Lee el nodo en una expresión JavaScript.",
+                "zh": "不可用：在 JSONata 中，$ 和 $$ 表示上下文。请改用 JavaScript 表达式读取该节点。"
+              }
+            },
+            "source": "Sommatic AI expression engine"
+          }
+        ]
+      },
+      {
+        "id": "helpers",
+        "title": {
+          "en": "Helpers",
+          "es": "Helpers",
+          "zh": "Helpers"
+        },
+        "summary": {
+          "en": "Defaults for empty values, slugs, JMESPath queries and lodash.",
+          "es": "Valores por defecto para lo vacío, slugs, consultas JMESPath y lodash.",
+          "zh": "空值的默认值、slug、JMESPath 查询与 lodash。"
+        },
+        "entries": [
+          {
+            "id": "if-empty",
+            "name": "$ifEmpty",
+            "kind": "function",
+            "signature": "$ifEmpty(value, fallback)",
+            "type": "any",
+            "summary": {
+              "en": "value, or fallback when value is empty.",
+              "es": "value, o fallback cuando value está vacío.",
+              "zh": "返回 value；value 为空时返回 fallback。"
+            },
+            "description": {
+              "en": "Returns `fallback` when `value` is `undefined`, `null`, an empty string `''`, an empty list or an object without keys. Any other value is returned as it is: `0`, `false` and a string of spaces are kept.",
+              "es": "Devuelve `fallback` cuando `value` es `undefined`, `null`, un texto vacío `''`, una lista vacía o un objeto sin claves. Cualquier otro valor se devuelve tal cual: `0`, `false` y un texto de solo espacios se conservan.",
+              "zh": "当 `value` 为 `undefined`、`null`、空字符串 `''`、空列表或没有键的对象时，返回 `fallback`。其他值原样返回：`0`、`false` 和全是空格的字符串都会保留。"
+            },
+            "params": [
+              {
+                "name": "value",
+                "type": "any",
+                "optional": false,
+                "description": {
+                  "en": "The value to check, usually a read that may be missing.",
+                  "es": "El valor que se revisa, normalmente una lectura que puede faltar.",
+                  "zh": "要检查的值，通常是可能缺失的读取结果。"
+                }
+              },
+              {
+                "name": "fallback",
+                "type": "any",
+                "optional": false,
+                "description": {
+                  "en": "What to return when `value` is empty. Any type.",
+                  "es": "Lo que se devuelve cuando `value` está vacío. De cualquier tipo.",
+                  "zh": "`value` 为空时返回的值。可为任意类型。"
+                }
+              }
+            ],
+            "returns": {
+              "type": "any",
+              "description": {
+                "en": "`value` or `fallback`, with its own type.",
+                "es": "`value` o `fallback`, con su propio tipo.",
+                "zh": "`value` 或 `fallback`，保留各自的类型。"
+              }
+            },
+            "examples": [
+              {
+                "code": "{{ $ifEmpty($json.body.priority, 'normal') }}",
+                "title": {
+                  "en": "An empty string takes the fallback.",
+                  "es": "Un texto vacío toma el valor de respaldo.",
+                  "zh": "空字符串会取 fallback。"
+                }
+              },
+              {
+                "code": "{{ $ifEmpty($json.body.customer.phone, 'no phone') }}"
+              },
+              {
+                "code": "{{ $ifEmpty($('Approval').item.json.decision, 'pending') }}",
+                "title": {
+                  "en": "A node that did not run.",
+                  "es": "Un nodo que no corrió.",
+                  "zh": "未执行的节点。"
+                }
+              },
+              {
+                "code": "{{ $ifEmpty(0, 10) }}",
+                "title": {
+                  "en": "0 is not empty.",
+                  "es": "0 no está vacío.",
+                  "zh": "0 不算空。"
+                }
+              },
+              {
+                "code": "{{ $ifEmpty([], ['none']) }}"
+              }
+            ],
+            "notes": [
+              {
+                "en": "To also replace `0` or `false`, use `||`: `{{ $json.body.retries || 3 }}`. To replace only `null` and `undefined`, use `??`.",
+                "es": "Para reemplazar también `0` o `false`, usa `||`: `{{ $json.body.retries || 3 }}`. Para reemplazar solo `null` y `undefined`, usa `??`.",
+                "zh": "若还要替换 `0` 或 `false`，请用 `||`：`{{ $json.body.retries || 3 }}`。若只替换 `null` 和 `undefined`，请用 `??`。"
+              }
+            ],
+            "jsonata": {
+              "code": "$$ifEmpty(body.priority, \"normal\")"
+            },
+            "source": "Sommatic AI expression engine"
+          }
+        ]
+      }
+    ],
+    "unavailable": [
+      {
+        "name": "$node[\"X\"].json",
+        "instead": {
+          "en": "`$node` is only the current node. Read other nodes with `$('X').item.json`.",
+          "es": "`$node` es solo el nodo actual. Lee otros nodos con `$('X').item.json`.",
+          "zh": "`$node` 仅指当前节点。读取其他节点请用 `$('X').item.json`。"
+        }
+      },
+      {
+        "name": "$items()",
+        "instead": {
+          "en": "`$input.all()` or `$('X').all()`.",
+          "es": "`$input.all()` o `$('X').all()`.",
+          "zh": "使用 `$input.all()` 或 `$('X').all()`。"
+        }
+      },
+      {
+        "name": "$parameter",
+        "instead": {
+          "en": "The node's own configuration is not exposed to its expressions.",
+          "es": "La configuración propia del nodo no está expuesta a sus expresiones.",
+          "zh": "节点自身的配置不对其表达式开放。"
+        }
+      }
+    ]
+  },
+  "javascript": {
+    "groups": [
+      {
+        "id": "math",
+        "title": {
+          "en": "Math",
+          "es": "Math",
+          "zh": "Math"
+        },
+        "summary": {
+          "en": "Static numeric functions and constants. Angles are in radians, and every function returns `NaN` when an argument is not numeric.",
+          "es": "Funciones numéricas estáticas y constantes. Los ángulos van en radianes y todas las funciones devuelven `NaN` si un argumento no es numérico.",
+          "zh": "静态数学函数与常量。角度以弧度为单位；任一参数不是数字时，函数返回 `NaN`。"
+        },
+        "members": [
+          {
+            "name": "Math.round",
+            "receiver": null,
+            "signature": "Math.round(x)",
+            "returns": "number",
+            "description": {
+              "en": "Rounds to the nearest integer, with .5 going toward +Infinity (`Math.round(-2.5)` is -2); for two decimals use `Math.round(x * 100) / 100`.",
+              "es": "Redondea al entero más cercano y los .5 van hacia +Infinity (`Math.round(-2.5)` es -2); para dos decimales usa `Math.round(x * 100) / 100`.",
+              "zh": "四舍五入到最接近的整数，.5 趋向 +Infinity（`Math.round(-2.5)` 为 -2）；保留两位小数请用 `Math.round(x * 100) / 100`。"
+            },
+            "example": "Math.round($json.body.amount * 100) / 100",
+            "since": null
+          }
+        ]
+      }
+    ],
+    "unavailable": [
+      {
+        "name": "require",
+        "instead": {
+          "en": "There is no module system. Use the built-ins on this page, lodash as `_`, or a Code node (`code.js`) for logic that needs more.",
+          "es": "No hay sistema de módulos. Usa los objetos integrados de esta página, lodash como `_` o un nodo de código (`code.js`) para la lógica que necesite más.",
+          "zh": "没有模块系统。请使用本页列出的内置对象、以 `_` 提供的 lodash，或在需要更多能力时使用代码节点（`code.js`）。"
+        }
+      }
+    ]
+  }
+}

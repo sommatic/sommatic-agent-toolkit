@@ -1,0 +1,19 @@
+{
+  "name": "sommatic",
+  "owner": {
+    "name": "Sommatic"
+  },
+  "metadata": {
+    "description": "Official Sommatic AI plugins for Cursor.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "sommatic",
+      "source": "./plugins/cursor",
+      "description": "Build on Sommatic AI from its documentation: skills, a rule and the docs MCP server at https://docs.sommatic.ai/mcp.",
+      "category": "developer-tools",
+      "tags": ["sommatic", "workflows", "docs", "mcp"]
+    }
+  ]
+}

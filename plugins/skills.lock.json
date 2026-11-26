@@ -1,0 +1,133 @@
+{
+  "source": "https://docs.sommatic.ai/.well-known/agent-skills/index.json",
+  "skills": [
+    {
+      "name": "sommatic-api",
+      "description": "Use when integrating a system with Sommatic AI over HTTP: calling a workflow webhook, running a workflow, following a run over SSE, reading results, managing tasks, credentials, knowledge resources or Git Sync through the Sommatic AI REST API.",
+      "url": "https://docs.sommatic.ai/.well-known/agent-skills/sommatic-api/SKILL.md",
+      "digest": "sha256:237087b1317383169a60214fbd79f659929b63297ad7e10cdbac1ec2eac20ee6",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "digest": "sha256:237087b1317383169a60214fbd79f659929b63297ad7e10cdbac1ec2eac20ee6"
+        }
+      ]
+    },
+    {
+      "name": "sommatic-docs",
+      "description": "Use when you need to read, search or cite the Sommatic AI documentation (workflows, nodes, expressions, AI artifacts, human in the loop, apps, Git Sync, Command Center, SDKs, API). Prefer this over scraping docs.sommatic.ai HTML.",
+      "url": "https://docs.sommatic.ai/.well-known/agent-skills/sommatic-docs/SKILL.md",
+      "digest": "sha256:ea3dde814ea4db160dccfeba9e612a1cf803252f8d84ec9d1264c9a4d4bab1fd",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "digest": "sha256:ea3dde814ea4db160dccfeba9e612a1cf803252f8d84ec9d1264c9a4d4bab1fd"
+        }
+      ]
+    },
+    {
+      "name": "sommatic-expressions",
+      "description": "Use when writing {{ }} expressions in Sommatic AI node configuration (reading earlier nodes, building objects, dates, conditions, ids, query strings), JSONata in data.transform or flow nodes, or Handlebars in data.template. Has the full expression API (every variable and helper with signature, parameters, return value, errors and examples verified against the engine) and the JavaScript built-ins.",
+      "url": "https://docs.sommatic.ai/.well-known/agent-skills/sommatic-expressions/SKILL.md",
+      "digest": "sha256:ba8faf78c30be5021672c8f38b8a77a62acf655986c8e35fe199b416c7759aae",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "digest": "sha256:ba8faf78c30be5021672c8f38b8a77a62acf655986c8e35fe199b416c7759aae"
+        },
+        {
+          "path": "references/api.md",
+          "digest": "sha256:aadf989e7b7bc25c993291d551b33bffbe047fc66fb7af7fb8e31266f6d6bfda"
+        },
+        {
+          "path": "references/javascript.md",
+          "digest": "sha256:de708c52bde002b3d4f76d367eec892eeb2b08aa484edb604a53bad4c4352b30"
+        }
+      ]
+    },
+    {
+      "name": "sommatic-git-sync",
+      "description": "Use when a Sommatic AI workflow or knowledge resource lives in a Git repository (Git Sync): creating or changing packages, sommatic.json manifests, environments/<env>.json files and @@env / @@ref / @@secret tokens, validating them, and deploying through pull requests, preview and apply.",
+      "url": "https://docs.sommatic.ai/.well-known/agent-skills/sommatic-git-sync/SKILL.md",
+      "digest": "sha256:9568dbf32bb79354a33e9cb04f62327cf107b447669a2d6b4d5c40309d554595",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "digest": "sha256:9568dbf32bb79354a33e9cb04f62327cf107b447669a2d6b4d5c40309d554595"
+        }
+      ]
+    },
+    {
+      "name": "sommatic-node-reference",
+      "description": "Use when choosing or configuring a Sommatic AI workflow node (operator): which node does a job, its slug and version, its config fields, ports, input/output contracts and implementation status. One reference file per node family.",
+      "url": "https://docs.sommatic.ai/.well-known/agent-skills/sommatic-node-reference/SKILL.md",
+      "digest": "sha256:a47231bb69fb578d79eec8a92ae5f9f3139aed61daf23f368781beaa47925888",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "digest": "sha256:a47231bb69fb578d79eec8a92ae5f9f3139aed61daf23f368781beaa47925888"
+        },
+        {
+          "path": "references/ai.md",
+          "digest": "sha256:93a23558a4647af9314cf77ac5221549a27b84217ec133970fa664deec95429b"
+        },
+        {
+          "path": "references/code.md",
+          "digest": "sha256:4804dc37fe0b91f36f64e4c488d2c03bbcde3cc210ed949f7c219baa35b4c1ab"
+        },
+        {
+          "path": "references/connectors.md",
+          "digest": "sha256:23a81d1deee71ad793a4d519bb4bf0a63d41f1697843fe1c6e1f4445464d0202"
+        },
+        {
+          "path": "references/data.md",
+          "digest": "sha256:91eb8970a7d2c2facd424e3c00c75e755ed5752bcd9e6555ac5bb28616e9b20e"
+        },
+        {
+          "path": "references/flow.md",
+          "digest": "sha256:a6648e05b8e6e650589a7ec13105ce0b6a7c4725bde2ab7a9962fdb12fa78bf8"
+        },
+        {
+          "path": "references/hitl.md",
+          "digest": "sha256:a7681768b8cccf984b11897d86285a9a3c780bb394f1af8a10cb4fab9b951133"
+        },
+        {
+          "path": "references/identity.md",
+          "digest": "sha256:c5f53da18574c81edebdb13bb37cab6c23b483de8337103cf3a95cee4a51fccd"
+        },
+        {
+          "path": "references/integrations.md",
+          "digest": "sha256:28c7400c03896c6c871813ce70ea8d214eaf0963e7e331d883e3cace85a18947"
+        },
+        {
+          "path": "references/io.md",
+          "digest": "sha256:7670e90c8cbbef651bb84d3f7cfa00495955255b0382f4001fb64173a9b0051a"
+        },
+        {
+          "path": "references/ops.md",
+          "digest": "sha256:b5e9e8185b1c6f1ca4a7b7ea6775bf42bac0e1baa400cd28ef0833c8fa7b94c1"
+        },
+        {
+          "path": "references/triggers.md",
+          "digest": "sha256:1da2d1ac52d65c681a87e9b604c45fc773eb987c55ad1ba88dadb507f9822012"
+        },
+        {
+          "path": "references/workflow.md",
+          "digest": "sha256:41d82f3d09afd34cd9d96557ea5aabdbd05db898e18f69a66ef7869e4e9200d4"
+        }
+      ]
+    },
+    {
+      "name": "sommatic-workflow-authoring",
+      "description": "Use when writing or changing a Sommatic AI workflow as JSON (the studio export format used by Git Sync): choosing nodes, wiring ports and edges, configuring triggers, handling errors and writing node configuration. Pair it with sommatic-expressions for {{ }} values and sommatic-git-sync to ship the file.",
+      "url": "https://docs.sommatic.ai/.well-known/agent-skills/sommatic-workflow-authoring/SKILL.md",
+      "digest": "sha256:a84dd3d63b384648e2ce2fe6f1c18beb81509e9dd80899ff258f3b5f356c0b4d",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "digest": "sha256:a84dd3d63b384648e2ce2fe6f1c18beb81509e9dd80899ff258f3b5f356c0b4d"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "sommatic",
+  "version": "0.1.0",
+  "description": "Build on Sommatic AI from its documentation: skills for workflows, nodes, expressions, Git Sync and the API, plus the docs MCP server at https://docs.sommatic.ai/mcp.",
+  "author": {
+    "name": "Sommatic",
+    "url": "https://sommatic.ai"
+  },
+  "homepage": "https://docs.sommatic.ai/en/agents/",
+  "repository": "https://github.com/sommatic/sommatic-agent-toolkit",
+  "license": "Apache-2.0",
+  "keywords": ["sommatic", "workflows", "docs", "mcp"]
+}

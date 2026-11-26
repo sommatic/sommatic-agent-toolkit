@@ -1,0 +1,67 @@
+{
+  "total": 3,
+  "commands": [
+    {
+      "id": "command_center.read.scope.get",
+      "name": "read.scope.get",
+      "kind": "read",
+      "label": "/get-current-scope",
+      "description": "Get the current scope (route, module, focus). Use this whenever the user asks 'where am I?', 'what page is this?', 'dime el nombre de la página', 'qué página es esta', or similar. Falls back to the first registered InsightSource if 'page-context' is not published.",
+      "isPriority": true,
+      "schema": null,
+      "reference": "# `command_center.read.scope.get`\n\n**Label:** `/get-scope`  \n**Category:** Read  \n**File:** `commands/read/getCurrentScope.action.js`\n\n---\n\n## Purpose\n\nReturns the current page context snapshot. It re"
+    },
+    {
+      "id": "command_center.read.insights.list",
+      "name": "read.insights.list",
+      "kind": "read",
+      "label": "/list-insights",
+      "description": "List available InsightSources by scope",
+      "isPriority": true,
+      "schema": null,
+      "reference": "# `command_center.read.insights.list`\n\n**Label:** `/list-sources`  \n**Category:** Read  \n**File:** `commands/read/listInsights.action.js`\n\n---\n\n## Purpose\n\nLists all InsightSources currently registere"
+    },
+    {
+      "id": "command_center.exec.ui.act",
+      "name": "exec.ui.act",
+      "kind": "exec",
+      "label": "/act-ui",
+      "description": "Execute deterministic action on a target",
+      "isPriority": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "target_ref": {
+            "type": "string",
+            "description": "Target reference. Use only values from context.client.targets_by_surface (format surface_id::target_id). Match the user's field or control name to the target's label or id in that list."
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "click",
+              "fill",
+              "select",
+              "hover",
+              "scroll",
+              "toggle",
+              "clear"
+            ],
+            "description": "Action method to execute on the target."
+          },
+          "arguments": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional arguments for the method (e.g. value to fill)."
+          }
+        },
+        "required": [
+          "target_ref",
+          "method"
+        ]
+      },
+      "reference": "# `command_center.exec.ui.act`\n\n**Label:** `/act`  \n**Category:** Exec  \n**File:** `commands/exec/actUi.action.js`\n\n---\n\n## Purpose\n\nTriggers a single action on a registered UI target — the most granu"
+    }
+  ]
+}

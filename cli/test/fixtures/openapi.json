@@ -1,0 +1,869 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Sommatic API",
+    "version": "beta",
+    "description": "Public API of Sommatic. Every response uses the envelope `{ status, success, message, result }`. Read endpoints take a `queryselector` path segment (`id`, `all`, `search`, …)."
+  },
+  "servers": [
+    {
+      "url": "https://api.sommatic.ai"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Triggers"
+    },
+    {
+      "name": "Execution"
+    },
+    {
+      "name": "Workflow design"
+    },
+    {
+      "name": "Cognitive infrastructure"
+    },
+    {
+      "name": "Human in the loop"
+    },
+    {
+      "name": "Projects"
+    },
+    {
+      "name": "Credentials"
+    },
+    {
+      "name": "Git Sync"
+    },
+    {
+      "name": "Conversations"
+    }
+  ],
+  "paths": {
+    "/workflow-orchestration/trigger/chain/{mode}": {
+      "post": {
+        "summary": "Trigger a workflow via chain invocation",
+        "description": "Dispatches a workflow execution from another workflow's chain node. Resolves the target workflow by slug or definition ID. The mode determines whether the test (draft) or production (published version) is executed.\n",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "mode",
+            "description": "Execution mode. \"test\" executes the draft, \"prod\" executes the published version.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "test",
+                "prod"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Chain invocation payload with target workflow and input data.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "organization_id"
+                ],
+                "properties": {
+                  "organization_id": {
+                    "type": "string",
+                    "description": "The organization scope for the target workflow."
+                  },
+                  "target_flow_slug": {
+                    "type": "string",
+                    "description": "The slug of the target workflow to invoke."
+                  },
+                  "target_flow_definition_id": {
+                    "type": "string",
+                    "description": "Explicit flow definition ID. Takes precedence over slug."
+                  },
+                  "execution_mode": {
+                    "type": "string",
+                    "enum": [
+                      "sync",
+                      "async"
+                    ],
+                    "description": "Sync waits for completion. Async returns immediately."
+                  },
+                  "data": {
+                    "type": "object",
+                    "description": "Input data to pass to the target workflow."
+                  },
+                  "chain_context": {
+                    "type": "object",
+                    "description": "Traceability metadata from the calling workflow.",
+                    "properties": {
+                      "caller_flow_instance_id": {
+                        "type": "string"
+                      },
+                      "caller_flow_slug": {
+                        "type": "string"
+                      },
+                      "caller_node_id": {
+                        "type": "string"
+                      },
+                      "correlation_id": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Workflow executed successfully (sync mode).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Workflow dispatched (async mode).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Target workflow not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "postWorkflowOrchestrationTriggerChain",
+        "tags": [
+          "Triggers"
+        ]
+      }
+    },
+    "/workflow-orchestration/control-plane/flow-design/flow-definition/{queryselector}": {
+      "get": {
+        "summary": "Get an flow definition by query selector.",
+        "description": "Returns the flow definition information that matches the query selector an search specified in the route.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "queryselector",
+            "description": "Is the filter available for this query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "id",
+                "organization-id",
+                "all",
+                "statuses"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "description": "Keyword to search for entities.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "include_status",
+            "description": "Optional status parameter to include flow definitions of a specific status.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "active,inactive"
+          },
+          {
+            "in": "query",
+            "name": "exclude_status",
+            "description": "Optional status parameter to exclude flow definitions of a specific status.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "deleted,blocked"
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "description": "Page number, starting at 1 (default 1).",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 1
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "description": "Records per page (default 25).",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 25
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "status": 200,
+                      "success": true,
+                      "message": "Operation completed successfully",
+                      "result": {
+                        "$ref": "#/components/schemas/WorkflowOrchestrationFlowDefinition"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Something was wrong while you make this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "status": 500,
+                      "success": false,
+                      "message": "Something was wrong while you make this action",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getWorkflowOrchestrationControlPlaneFlowDesignFlowDefinition",
+        "tags": [
+          "Workflow design"
+        ]
+      }
+    },
+    "/workflow-orchestration/control-plane/flow-design/flow-definition/": {
+      "post": {
+        "summary": "Create a new flow definition.",
+        "description": "Returns the created flow definition with data provided.",
+        "requestBody": {
+          "description": "FlowDefinition object to be created.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkflowOrchestrationFlowDefinition"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "status": 200,
+                      "success": true,
+                      "message": "Operation completed successfully",
+                      "result": {
+                        "$ref": "#/components/schemas/WorkflowOrchestrationFlowDefinition"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Something was wrong while you make this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "status": 500,
+                      "success": false,
+                      "message": "Something was wrong while you make this action",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "postWorkflowOrchestrationControlPlaneFlowDesignFlowDefinition",
+        "tags": [
+          "Workflow design"
+        ],
+        "parameters": []
+      },
+      "patch": {
+        "summary": "Update an existing flow definition.",
+        "description": "Updates the data of an existing flow definition with the data provided.",
+        "requestBody": {
+          "description": "FlowDefinition object to be created.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkflowOrchestrationFlowDefinition"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "status": 200,
+                      "success": true,
+                      "message": "Operation completed successfully",
+                      "result": {
+                        "$ref": "#/components/schemas/WorkflowOrchestrationFlowDefinition"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Something was wrong while you make this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "status": 500,
+                      "success": false,
+                      "message": "Something was wrong while you make this action",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "patchWorkflowOrchestrationControlPlaneFlowDesignFlowDefinition",
+        "tags": [
+          "Workflow design"
+        ],
+        "parameters": []
+      },
+      "delete": {
+        "summary": "Delete a flow definition by its id.",
+        "description": "Deletes a flow definition based on the provided ID.",
+        "requestBody": {
+          "description": "ID of the flow definition to delete",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "example": {
+                  "id": ""
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "status": 200,
+                      "success": true,
+                      "message": "FlowDefinition successfully deleted",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Something went wrong while performing this action.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                },
+                "examples": {
+                  "Error": {
+                    "value": {
+                      "status": 500,
+                      "success": false,
+                      "message": "Something went wrong while performing this action",
+                      "result": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "deleteWorkflowOrchestrationControlPlaneFlowDesignFlowDefinition",
+        "tags": [
+          "Workflow design"
+        ],
+        "parameters": []
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Access token issued by Veripass for your organization."
+      }
+    },
+    "schemas": {
+      "Response": {
+        "type": "object",
+        "required": [
+          "status",
+          "success",
+          "message",
+          "result"
+        ],
+        "properties": {
+          "status": {
+            "type": "number",
+            "description": "Is the HTTP status code"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Define if response was failed or success"
+          },
+          "message": {
+            "type": "string",
+            "description": "The server error message"
+          },
+          "result": {
+            "type": "object",
+            "description": "Is the result object as DTO"
+          }
+        },
+        "example": {
+          "status": 500,
+          "success": false,
+          "message": "Something was wrong while you make this action",
+          "result": {}
+        }
+      },
+      "WorkflowOrchestrationFlowDefinition": {
+        "type": "object",
+        "description": "Top-level logical workflow definition that designers create and edit in Sommatic. A WorkflowOrchestrationFlowDefinitionModel represents the human-readable description of a DAG, including intent, cognitive role, tags and structural drafts for nodes and edges. It is not directly executable; instead, it serves as the source artifact that can be compiled into one or more FlowVersionModel instances. This model is designed to support complex workflows and future multi-agent and organizational intelligence scenarios.\n",
+        "required": [
+          "name",
+          "slug",
+          "organization_id",
+          "project_id"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Human-readable name of the flow definition shown in Sommatic."
+          },
+          "slug": {
+            "type": "string",
+            "description": "Stable semantic key that identifies the logical flow across multiple versions and deployments."
+          },
+          "description": {
+            "type": "string",
+            "description": "Longer free-text description that explains the business and operational purpose of the flow."
+          },
+          "business_purpose": {
+            "type": "string",
+            "description": "Concise statement of what organizational function or outcome this flow is intended to support."
+          },
+          "cognitive_role": {
+            "type": "string",
+            "description": "High-level role of this flow within the organizational cognition landscape, for example \"orchestration\", \"monitoring\", \"remediation\", \"classification\" or \"decision_support\".\n"
+          },
+          "category": {
+            "type": "string",
+            "description": "Optional category or domain label used to group related flows in the Sommatic workspace."
+          },
+          "tags": {
+            "type": "array",
+            "description": "Optional list of tags used to categorize, search and filter flow definitions.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "organization_id": {
+            "type": "string",
+            "description": "Identifier of the organization (tenant) that owns this flow definition."
+          },
+          "project_id": {
+            "type": "string",
+            "description": "Identifier of the project used to group this flow with related automation assets."
+          },
+          "draft_graph": {
+            "type": "object",
+            "description": "Directed acyclic graph describing the draft flow structure for this definition.",
+            "properties": {
+              "nodes": {
+                "type": "array",
+                "description": "List of NodeDefinitionModel instances that define the node-level behavior of this flow definition.",
+                "items": {
+                  "$ref": "#/components/schemas/NodeDefinitionModel"
+                }
+              },
+              "edges": {
+                "type": "array",
+                "description": "List of NodeEdgeModel instances that encode control flow between nodes in this definition.",
+                "items": {
+                  "$ref": "#/components/schemas/NodeEdgeModel"
+                }
+              }
+            }
+          },
+          "trigger_ids": {
+            "type": "array",
+            "description": "List of TriggerModel identifiers that can start or resume this flow definition.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "default_trigger_id": {
+            "type": "string",
+            "nullable": true,
+            "description": "Identifier of the TriggerModel that should be used as the default entry point for this flow."
+          },
+          "primary_agent_profile_id": {
+            "type": "string",
+            "nullable": true,
+            "description": "Identifier of the main AgentProfileModel that provides default AI behavior for this flow."
+          },
+          "agent_profile_ids": {
+            "type": "array",
+            "description": "Optional list of AgentProfileModel identifiers that may participate in this flow when executed as a multi-agent orchestration.\n",
+            "items": {
+              "type": "string"
+            }
+          },
+          "supports_concurrent_instances": {
+            "type": "boolean",
+            "description": "Indicates whether multiple instances of this flow can run in parallel for the same business context."
+          },
+          "max_concurrent_instances": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "description": "Optional upper bound on the number of concurrent instances allowed for this flow definition."
+          },
+          "default_timeout_ms": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true,
+            "description": "Optional default execution timeout in milliseconds applied to flow instances if no per-node timeout is set."
+          },
+          "default_retry_policy": {
+            "type": "object",
+            "nullable": true,
+            "description": "Optional default retry policy applied at the flow level, providing baseline behavior for node retries when specific nodes do not override it. Typically includes max attempts and backoff strategy.\n"
+          },
+          "editor_state": {
+            "type": "object",
+            "nullable": true,
+            "description": "Optional persisted editor state such as canvas position, zoom level and node coordinates that allows the visual builder to restore the last layout used by the designer.\n"
+          },
+          "latest_version_id": {
+            "type": "string",
+            "nullable": true,
+            "description": "Identifier of the latest FlowVersionModel compiled from this definition, if any."
+          },
+          "version_counter": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Monotonic counter used to generate sequential FlowVersionModel versions from this definition."
+          },
+          "compiler_hints": {
+            "type": "object",
+            "nullable": true,
+            "description": "Optional compiler hints and optimization flags that influence how this definition is translated into FlowVersionModel instances, such as preferred worker pools or execution strategies.\n"
+          },
+          "execution_state": {
+            "type": "object",
+            "description": "Operational gate that controls whether the flow accepts new executions, broken down by execution mode (test, prod). When `paused: true` for a given mode, all dispatch entrypoints (webhook, chain, scheduled, manual) skip orchestrator execution. In test mode, no FlowInstance is created (423 Locked). In prod mode, a FlowInstance with status `paused` is created for audit, and the orchestrator is NOT invoked.\n",
+            "properties": {
+              "test": {
+                "type": "object",
+                "properties": {
+                  "paused": {
+                    "type": "boolean"
+                  },
+                  "paused_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "nullable": true
+                  },
+                  "paused_by": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "paused_reason": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                }
+              },
+              "prod": {
+                "type": "object",
+                "properties": {
+                  "paused": {
+                    "type": "boolean"
+                  },
+                  "paused_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "nullable": true
+                  },
+                  "paused_by": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "paused_reason": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                }
+              }
+            }
+          },
+          "output_config": {
+            "type": "array",
+            "nullable": true,
+            "description": "Configuration that defines which node outputs should be surfaced as the meaningful result when viewing workflow run outcomes. Each entry pins a specific node and controls what data (output, metrics, meta) is extracted and displayed.\n",
+            "items": {
+              "type": "object",
+              "properties": {
+                "node_id": {
+                  "type": "string",
+                  "description": "Identifier of the node whose output should be included in the configured result."
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Human-readable label for this output entry shown in the result view."
+                },
+                "display": {
+                  "type": "string",
+                  "description": "Display mode — \"full\" for entire output or \"fields\" for specific field selection."
+                },
+                "fields": {
+                  "type": "array",
+                  "description": "When display is \"fields\", the list of output field names to extract.",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "include_metrics": {
+                  "type": "boolean",
+                  "description": "Whether to include execution metrics (latency, token usage) for this node."
+                },
+                "include_meta": {
+                  "type": "boolean",
+                  "description": "Whether to include the meta object (evaluation details, routing decisions)."
+                },
+                "order": {
+                  "type": "integer",
+                  "description": "Display order in the result view (lower values first)."
+                }
+              }
+            }
+          },
+          "git_binding": {
+            "type": "object",
+            "nullable": true,
+            "description": "Link with the Git repository this resource is synchronized from (see docs/concepts/git_sync.md): { repository_id, repository, branch, environment, package_path, resource_key, file_path,\n  last_synced_commit, last_synced_at, deployed_commit, deployed_at, deployed_version, unlinked,\n  unlinked_at }. unlinked = true means this installation stops syncing the resource from Git.\n"
+          },
+          "persistence_store_id": {
+            "type": "string",
+            "nullable": true,
+            "description": "Optional reference to a Payload Store (WorkflowOrchestrationMemoryStore) that defines where heavy execution payloads of this workflow are externalized. When set, string values above the store's thresholds are uploaded to the referenced blob storage (content-addressed by SHA-256) and replaced in execution documents by a `$payloadRef` descriptor. When null or absent, heavy values are truncated to an ephemeral preview (`_truncated` marker) — the workflow runs without any storage dependency.\n"
+          }
+        },
+        "example": {
+          "name": "Email classification and routing",
+          "slug": "flow.email_classify_and_route",
+          "description": "Flow definition that classifies inbound emails, routes them to the appropriate downstream systems and can later evolve into a multi-agent orchestration for case handling.\n",
+          "business_purpose": "Classify incoming emails and create tickets according to their category.",
+          "cognitive_role": "orchestration",
+          "category": "customer_support",
+          "tags": [
+            "email",
+            "classification",
+            "routing"
+          ],
+          "organization_id": "org_blackwood_stone",
+          "project_id": "proj_core_operations",
+          "draft_nodes": [
+            {
+              "id": "trigger_email",
+              "type": "webhook.trigger",
+              "params": {
+                "path": "/ingress/email"
+              }
+            },
+            {
+              "id": "classify_email",
+              "type": "ai.classify",
+              "params": {
+                "labels": [
+                  "billing",
+                  "technical",
+                  "complaint"
+                ]
+              }
+            },
+            {
+              "id": "create_ticket",
+              "type": "http.request",
+              "params": {
+                "method": "POST",
+                "url": "https://tickets.example.com/api/v1/tickets"
+              }
+            }
+          ],
+          "draft_edges": [
+            {
+              "from": {
+                "node_id": "trigger_email",
+                "port": "out"
+              },
+              "to": {
+                "node_id": "classify_email",
+                "port": "in"
+              }
+            },
+            {
+              "from": {
+                "node_id": "classify_email",
+                "port": "out"
+              },
+              "to": {
+                "node_id": "create_ticket",
+                "port": "in"
+              }
+            }
+          ],
+          "trigger_ids": [
+            "trig_email_ingress"
+          ],
+          "default_trigger_id": "trig_email_ingress",
+          "primary_agent_profile_id": "agent_support_router",
+          "agent_profile_ids": [
+            "agent_support_router",
+            "agent_quality_assistant"
+          ],
+          "supports_concurrent_instances": true,
+          "max_concurrent_instances": 1000,
+          "default_timeout_ms": 600000,
+          "default_retry_policy": {
+            "max_attempts": 3,
+            "backoff_strategy": "exponential"
+          },
+          "editor_state": {
+            "zoom": 0.9,
+            "pan_x": 120,
+            "pan_y": -40
+          },
+          "latest_version_id": "flow:email-classify-and-post@v3",
+          "version_counter": 3,
+          "compiler_hints": {
+            "preferred_worker_pool": "standard",
+            "enable_optimistic_compilation": true
+          }
+        }
+      }
+    }
+  },
+  "x-source": {
+    "commit": "ac864ba",
+    "dirty": true
+  }
+}

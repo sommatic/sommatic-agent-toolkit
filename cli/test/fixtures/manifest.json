@@ -1,0 +1,534 @@
+{
+  "version": 1,
+  "site": "https://docs.sommatic.ai",
+  "locales": [
+    "en",
+    "es",
+    "zh"
+  ],
+  "defaultLocale": "en",
+  "products": [
+    {
+      "id": "get-started",
+      "home": "get-started",
+      "label": {
+        "en": "Get started",
+        "es": "Primeros pasos",
+        "zh": "快速入门"
+      }
+    },
+    {
+      "id": "workflows",
+      "home": "workflows",
+      "label": {
+        "en": "Workflows",
+        "es": "Workflows",
+        "zh": "工作流"
+      }
+    },
+    {
+      "id": "expressions",
+      "home": "expressions",
+      "label": {
+        "en": "Expressions",
+        "es": "Expresiones",
+        "zh": "表达式"
+      }
+    },
+    {
+      "id": "nodes",
+      "home": "nodes",
+      "label": {
+        "en": "Nodes",
+        "es": "Nodos",
+        "zh": "节点"
+      }
+    },
+    {
+      "id": "ai",
+      "home": "ai",
+      "label": {
+        "en": "AI artifacts",
+        "es": "Artefactos de IA",
+        "zh": "AI 构件"
+      }
+    },
+    {
+      "id": "human-in-the-loop",
+      "home": "human-in-the-loop",
+      "label": {
+        "en": "Human in the loop",
+        "es": "Human in the loop",
+        "zh": "人工介入"
+      }
+    },
+    {
+      "id": "apps",
+      "home": "apps",
+      "label": {
+        "en": "Apps",
+        "es": "Apps",
+        "zh": "应用"
+      }
+    },
+    {
+      "id": "git-sync",
+      "home": "git-sync",
+      "label": {
+        "en": "Git Sync",
+        "es": "Git Sync",
+        "zh": "Git Sync"
+      }
+    },
+    {
+      "id": "command-center",
+      "home": "command-center",
+      "label": {
+        "en": "Command Center",
+        "es": "Command Center",
+        "zh": "指挥中心"
+      }
+    },
+    {
+      "id": "sdks",
+      "home": "sdks",
+      "label": {
+        "en": "SDKs",
+        "es": "SDKs",
+        "zh": "SDK"
+      }
+    },
+    {
+      "id": "api",
+      "home": "api",
+      "label": {
+        "en": "API",
+        "es": "API",
+        "zh": "API"
+      }
+    },
+    {
+      "id": "security",
+      "home": "security",
+      "label": {
+        "en": "Security",
+        "es": "Seguridad",
+        "zh": "安全"
+      }
+    },
+    {
+      "id": "agents",
+      "home": "agents",
+      "label": {
+        "en": "Build with agents",
+        "es": "Construye con agentes",
+        "zh": "使用智能体构建"
+      }
+    }
+  ],
+  "resources": {
+    "nodes": "https://docs.sommatic.ai/catalog/nodes.json",
+    "commands": "https://docs.sommatic.ai/catalog/commands.json",
+    "expressions": "https://docs.sommatic.ai/catalog/expressions.json",
+    "openapi": "https://docs.sommatic.ai/openapi/sommatic.json",
+    "gitSyncSchemas": {
+      "package": "https://docs.sommatic.ai/schemas/git-sync/package.schema.json",
+      "environment": "https://docs.sommatic.ai/schemas/git-sync/environment.schema.json",
+      "resourceHeader": "https://docs.sommatic.ai/schemas/git-sync/resource-header.schema.json"
+    },
+    "skills": "https://docs.sommatic.ai/.well-known/agent-skills/index.json",
+    "llms": "https://docs.sommatic.ai/llms.txt"
+  },
+  "pages": [
+    {
+      "locale": "en",
+      "slug": "api/reference/triggers",
+      "kind": "api-group",
+      "product": "api",
+      "title": "Triggers",
+      "description": "Start workflows from webhooks and other workflows, and manage ingress bindings.",
+      "url": "https://docs.sommatic.ai/en/api/reference/triggers/",
+      "markdown": "https://docs.sommatic.ai/en/api/reference/triggers.md"
+    },
+    {
+      "locale": "en",
+      "slug": "api/reference/workflow-design",
+      "kind": "api-group",
+      "product": "api",
+      "title": "Workflow design",
+      "description": "Flow definitions, versions, publishing, deployments, triggers and the operator catalog.",
+      "url": "https://docs.sommatic.ai/en/api/reference/workflow-design/",
+      "markdown": "https://docs.sommatic.ai/en/api/reference/workflow-design.md"
+    },
+    {
+      "locale": "en",
+      "slug": "command-center",
+      "kind": "guide",
+      "product": "command-center",
+      "title": "Command Center",
+      "description": "The Command Center lets people operate your app through explicit commands, and optionally through natural language that a model turns into a plan of those same commands.",
+      "url": "https://docs.sommatic.ai/en/command-center/",
+      "markdown": "https://docs.sommatic.ai/en/command-center.md"
+    },
+    {
+      "locale": "en",
+      "slug": "expressions/jsonata",
+      "kind": "guide",
+      "product": "expressions",
+      "title": "JSONata",
+      "description": "Where Sommatic evaluates JSONata instead of JavaScript — data.transform and the conditions of flow.if and flow.switch written without braces — how to reference fields and run variables, and the differences that trip people up.",
+      "url": "https://docs.sommatic.ai/en/expressions/jsonata/",
+      "markdown": "https://docs.sommatic.ai/en/expressions/jsonata.md"
+    },
+    {
+      "locale": "en",
+      "slug": "git-sync",
+      "kind": "guide",
+      "product": "git-sync",
+      "title": "Git Sync",
+      "description": "Keep workflows and knowledge resources as files in a Git repository and load them into Sommatic from one branch per installation. Changes travel through pull requests; Sommatic reads, previews and applies, and never writes to the repository.",
+      "url": "https://docs.sommatic.ai/en/git-sync/",
+      "markdown": "https://docs.sommatic.ai/en/git-sync.md"
+    },
+    {
+      "locale": "en",
+      "slug": "git-sync/environments-and-tokens",
+      "kind": "guide",
+      "product": "git-sync",
+      "title": "Environments and tokens",
+      "description": "An environment file holds what changes between installations (the branch, variables, resource ids and where to read secrets). Resource files reference those values with tokens that Sommatic resolves when it syncs, not at runtime.",
+      "url": "https://docs.sommatic.ai/en/git-sync/environments-and-tokens/",
+      "markdown": "https://docs.sommatic.ai/en/git-sync/environments-and-tokens.md"
+    },
+    {
+      "locale": "en",
+      "slug": "git-sync/packages",
+      "kind": "guide",
+      "product": "git-sync",
+      "title": "Packages",
+      "description": "A package is any folder of the repository with a sommatic.json manifest. The manifest lists the workflows and knowledge resources of the package, each with a stable logical key and a file path.",
+      "url": "https://docs.sommatic.ai/en/git-sync/packages/",
+      "markdown": "https://docs.sommatic.ai/en/git-sync/packages.md"
+    },
+    {
+      "locale": "en",
+      "slug": "git-sync/resource-files",
+      "kind": "guide",
+      "product": "git-sync",
+      "title": "Resource files",
+      "description": "Each workflow or knowledge resource is one JSON file with a sommatic header. Workflows use the studio export format with stable node ids; runtime fields are never stored.",
+      "url": "https://docs.sommatic.ai/en/git-sync/resource-files/",
+      "markdown": "https://docs.sommatic.ai/en/git-sync/resource-files.md"
+    },
+    {
+      "locale": "en",
+      "slug": "nodes/ai.classify",
+      "kind": "node",
+      "product": "nodes",
+      "title": "Classify Text",
+      "description": "Categorizes input text into one of a predefined set of labels.",
+      "url": "https://docs.sommatic.ai/en/nodes/ai.classify/",
+      "markdown": "https://docs.sommatic.ai/en/nodes/ai.classify.md"
+    },
+    {
+      "locale": "en",
+      "slug": "nodes/family/flow",
+      "kind": "node-family",
+      "product": "nodes",
+      "title": "Flow control",
+      "description": "Branch, route, join and handle errors.",
+      "url": "https://docs.sommatic.ai/en/nodes/family/flow/",
+      "markdown": "https://docs.sommatic.ai/en/nodes/family/flow.md"
+    },
+    {
+      "locale": "en",
+      "slug": "nodes/flow.if",
+      "kind": "node",
+      "product": "nodes",
+      "title": "If Condition",
+      "description": "Evaluates a boolean condition against the input payload to bifurcate the execution flow.",
+      "url": "https://docs.sommatic.ai/en/nodes/flow.if/",
+      "markdown": "https://docs.sommatic.ai/en/nodes/flow.if.md"
+    },
+    {
+      "locale": "en",
+      "slug": "nodes/flow.try",
+      "kind": "node",
+      "product": "nodes",
+      "title": "Try / Catch",
+      "description": "Defines a scope for error handling.",
+      "url": "https://docs.sommatic.ai/en/nodes/flow.try/",
+      "markdown": "https://docs.sommatic.ai/en/nodes/flow.try.md"
+    },
+    {
+      "locale": "en",
+      "slug": "workflows",
+      "kind": "guide",
+      "product": "workflows",
+      "title": "Workflows",
+      "description": "A workflow is a versioned graph of nodes that Sommatic runs step by step when a trigger fires. Design it in the studio or in Git, test the draft, publish a version and follow every run.",
+      "url": "https://docs.sommatic.ai/en/workflows/",
+      "markdown": "https://docs.sommatic.ai/en/workflows.md"
+    },
+    {
+      "locale": "es",
+      "slug": "api/reference/triggers",
+      "kind": "api-group",
+      "product": "api",
+      "title": "Triggers",
+      "description": "Inicia workflows desde webhooks y otros workflows, y administra los ingress bindings.",
+      "url": "https://docs.sommatic.ai/es/api/reference/triggers/",
+      "markdown": "https://docs.sommatic.ai/es/api/reference/triggers.md"
+    },
+    {
+      "locale": "es",
+      "slug": "api/reference/workflow-design",
+      "kind": "api-group",
+      "product": "api",
+      "title": "Diseño de workflows",
+      "description": "Flow definitions, versiones, publicación, despliegues, triggers y el catálogo de operadores.",
+      "url": "https://docs.sommatic.ai/es/api/reference/workflow-design/",
+      "markdown": "https://docs.sommatic.ai/es/api/reference/workflow-design.md"
+    },
+    {
+      "locale": "es",
+      "slug": "command-center",
+      "kind": "guide",
+      "product": "command-center",
+      "title": "Command Center",
+      "description": "El Command Center permite operar tu app con comandos explícitos y, si quieres, con lenguaje natural que un modelo convierte en un plan de esos mismos comandos.",
+      "url": "https://docs.sommatic.ai/es/command-center/",
+      "markdown": "https://docs.sommatic.ai/es/command-center.md"
+    },
+    {
+      "locale": "es",
+      "slug": "expressions/jsonata",
+      "kind": "guide",
+      "product": "expressions",
+      "title": "JSONata",
+      "description": "Dónde evalúa Sommatic JSONata en lugar de JavaScript — data.transform y las condiciones de flow.if y flow.switch escritas sin llaves —, cómo referirte a los campos y a las variables de la ejecución, y las diferencias que suelen confundir.",
+      "url": "https://docs.sommatic.ai/es/expressions/jsonata/",
+      "markdown": "https://docs.sommatic.ai/es/expressions/jsonata.md"
+    },
+    {
+      "locale": "es",
+      "slug": "git-sync",
+      "kind": "guide",
+      "product": "git-sync",
+      "title": "Git Sync",
+      "description": "Guarda tus workflows y recursos de conocimiento como archivos en un repositorio Git y cárgalos en Sommatic desde una rama por instalación. Los cambios viajan por pull requests; Sommatic lee, previsualiza y aplica, y nunca escribe en el repositorio.",
+      "url": "https://docs.sommatic.ai/es/git-sync/",
+      "markdown": "https://docs.sommatic.ai/es/git-sync.md"
+    },
+    {
+      "locale": "es",
+      "slug": "git-sync/environments-and-tokens",
+      "kind": "guide",
+      "product": "git-sync",
+      "title": "Ambientes y tokens",
+      "description": "Un archivo de ambiente guarda lo que cambia entre instalaciones (la rama, las variables, los ids de recursos y de dónde leer los secretos). Los archivos de recurso apuntan a esos valores con tokens que Sommatic resuelve al sincronizar, no en tiempo de ejecución.",
+      "url": "https://docs.sommatic.ai/es/git-sync/environments-and-tokens/",
+      "markdown": "https://docs.sommatic.ai/es/git-sync/environments-and-tokens.md"
+    },
+    {
+      "locale": "es",
+      "slug": "git-sync/packages",
+      "kind": "guide",
+      "product": "git-sync",
+      "title": "Paquetes",
+      "description": "Un paquete es cualquier carpeta del repositorio con un manifiesto sommatic.json. El manifiesto lista los workflows y recursos de conocimiento del paquete, cada uno con una key lógica y estable y la ruta de su archivo.",
+      "url": "https://docs.sommatic.ai/es/git-sync/packages/",
+      "markdown": "https://docs.sommatic.ai/es/git-sync/packages.md"
+    },
+    {
+      "locale": "es",
+      "slug": "git-sync/resource-files",
+      "kind": "guide",
+      "product": "git-sync",
+      "title": "Archivos de recurso",
+      "description": "Cada workflow o recurso de conocimiento es un archivo JSON con un encabezado sommatic. Los workflows usan el formato de exportación del studio con ids de nodo estables; los campos de runtime nunca se guardan.",
+      "url": "https://docs.sommatic.ai/es/git-sync/resource-files/",
+      "markdown": "https://docs.sommatic.ai/es/git-sync/resource-files.md"
+    },
+    {
+      "locale": "es",
+      "slug": "nodes/ai.classify",
+      "kind": "node",
+      "product": "nodes",
+      "title": "Classify Text",
+      "description": "Clasifica el texto de entrada en una de las etiquetas de un conjunto predefinido.",
+      "url": "https://docs.sommatic.ai/es/nodes/ai.classify/",
+      "markdown": "https://docs.sommatic.ai/es/nodes/ai.classify.md"
+    },
+    {
+      "locale": "es",
+      "slug": "nodes/family/flow",
+      "kind": "node-family",
+      "product": "nodes",
+      "title": "Control de flujo",
+      "description": "Ramifica, enruta, une y maneja errores.",
+      "url": "https://docs.sommatic.ai/es/nodes/family/flow/",
+      "markdown": "https://docs.sommatic.ai/es/nodes/family/flow.md"
+    },
+    {
+      "locale": "es",
+      "slug": "nodes/flow.if",
+      "kind": "node",
+      "product": "nodes",
+      "title": "If Condition",
+      "description": "Evalúa una condición booleana sobre el payload de entrada para bifurcar el flujo de ejecución.",
+      "url": "https://docs.sommatic.ai/es/nodes/flow.if/",
+      "markdown": "https://docs.sommatic.ai/es/nodes/flow.if.md"
+    },
+    {
+      "locale": "es",
+      "slug": "nodes/flow.try",
+      "kind": "node",
+      "product": "nodes",
+      "title": "Try / Catch",
+      "description": "Define un ámbito para el manejo de errores.",
+      "url": "https://docs.sommatic.ai/es/nodes/flow.try/",
+      "markdown": "https://docs.sommatic.ai/es/nodes/flow.try.md"
+    },
+    {
+      "locale": "es",
+      "slug": "workflows",
+      "kind": "guide",
+      "product": "workflows",
+      "title": "Workflows",
+      "description": "Un workflow es un grafo versionado de nodos que Sommatic ejecuta paso a paso cuando se dispara un trigger. Diséñalo en el studio o en Git, prueba el borrador, publica una versión y sigue cada ejecución.",
+      "url": "https://docs.sommatic.ai/es/workflows/",
+      "markdown": "https://docs.sommatic.ai/es/workflows.md"
+    },
+    {
+      "locale": "zh",
+      "slug": "api/reference/triggers",
+      "kind": "api-group",
+      "product": "api",
+      "title": "触发器",
+      "description": "通过 Webhook 或其他工作流启动工作流，并管理 Ingress Binding。",
+      "url": "https://docs.sommatic.ai/zh/api/reference/triggers/",
+      "markdown": "https://docs.sommatic.ai/zh/api/reference/triggers.md"
+    },
+    {
+      "locale": "zh",
+      "slug": "api/reference/workflow-design",
+      "kind": "api-group",
+      "product": "api",
+      "title": "工作流设计",
+      "description": "流程定义、版本、发布、部署、触发器与算子目录。",
+      "url": "https://docs.sommatic.ai/zh/api/reference/workflow-design/",
+      "markdown": "https://docs.sommatic.ai/zh/api/reference/workflow-design.md"
+    },
+    {
+      "locale": "zh",
+      "slug": "command-center",
+      "kind": "guide",
+      "product": "command-center",
+      "title": "指挥中心",
+      "description": "指挥中心让用户通过显式命令操作你的应用；也可以用自然语言提出请求，由模型把它转换为由同一组命令组成的执行计划。",
+      "url": "https://docs.sommatic.ai/zh/command-center/",
+      "markdown": "https://docs.sommatic.ai/zh/command-center.md"
+    },
+    {
+      "locale": "zh",
+      "slug": "expressions/jsonata",
+      "kind": "guide",
+      "product": "expressions",
+      "title": "JSONata",
+      "description": "Sommatic 在哪些地方使用 JSONata 而不是 JavaScript——data.transform，以及不带花括号的 flow.if 与 flow.switch 条件——如何引用字段和运行变量，以及容易踩坑的差异。",
+      "url": "https://docs.sommatic.ai/zh/expressions/jsonata/",
+      "markdown": "https://docs.sommatic.ai/zh/expressions/jsonata.md"
+    },
+    {
+      "locale": "zh",
+      "slug": "git-sync",
+      "kind": "guide",
+      "product": "git-sync",
+      "title": "Git Sync",
+      "description": "把工作流和知识资源作为文件保存在 Git 仓库中，每个安装实例从一个分支加载到 Sommatic。变更通过 Pull Request 流转；Sommatic 负责读取、预览和应用，从不向仓库写入。",
+      "url": "https://docs.sommatic.ai/zh/git-sync/",
+      "markdown": "https://docs.sommatic.ai/zh/git-sync.md"
+    },
+    {
+      "locale": "zh",
+      "slug": "git-sync/environments-and-tokens",
+      "kind": "guide",
+      "product": "git-sync",
+      "title": "环境与令牌",
+      "description": "环境文件保存各安装实例之间不同的内容（分支、变量、资源 id 以及密钥的读取来源）。资源文件通过令牌引用这些值，Sommatic 在同步时解析令牌，而不是在运行时。",
+      "url": "https://docs.sommatic.ai/zh/git-sync/environments-and-tokens/",
+      "markdown": "https://docs.sommatic.ai/zh/git-sync/environments-and-tokens.md"
+    },
+    {
+      "locale": "zh",
+      "slug": "git-sync/packages",
+      "kind": "guide",
+      "product": "git-sync",
+      "title": "包",
+      "description": "包是仓库中任何带有 sommatic.json 清单的文件夹。清单列出包内的工作流和知识资源，每项都有稳定的逻辑 key 和文件路径。",
+      "url": "https://docs.sommatic.ai/zh/git-sync/packages/",
+      "markdown": "https://docs.sommatic.ai/zh/git-sync/packages.md"
+    },
+    {
+      "locale": "zh",
+      "slug": "git-sync/resource-files",
+      "kind": "guide",
+      "product": "git-sync",
+      "title": "资源文件",
+      "description": "每个工作流或知识资源都是一个带 sommatic 头部的 JSON 文件。工作流采用 Studio 导出格式并保持节点 id 稳定；运行时字段从不保存。",
+      "url": "https://docs.sommatic.ai/zh/git-sync/resource-files/",
+      "markdown": "https://docs.sommatic.ai/zh/git-sync/resource-files.md"
+    },
+    {
+      "locale": "zh",
+      "slug": "nodes/ai.classify",
+      "kind": "node",
+      "product": "nodes",
+      "title": "Classify Text",
+      "description": "将输入文本归入预定义标签集中的某一类。",
+      "url": "https://docs.sommatic.ai/zh/nodes/ai.classify/",
+      "markdown": "https://docs.sommatic.ai/zh/nodes/ai.classify.md"
+    },
+    {
+      "locale": "zh",
+      "slug": "nodes/family/flow",
+      "kind": "node-family",
+      "product": "nodes",
+      "title": "流程控制",
+      "description": "分支、路由、汇合与错误处理。",
+      "url": "https://docs.sommatic.ai/zh/nodes/family/flow/",
+      "markdown": "https://docs.sommatic.ai/zh/nodes/family/flow.md"
+    },
+    {
+      "locale": "zh",
+      "slug": "nodes/flow.if",
+      "kind": "node",
+      "product": "nodes",
+      "title": "If Condition",
+      "description": "针对输入载荷求值一个布尔条件，将执行流一分为二。",
+      "url": "https://docs.sommatic.ai/zh/nodes/flow.if/",
+      "markdown": "https://docs.sommatic.ai/zh/nodes/flow.if.md"
+    },
+    {
+      "locale": "zh",
+      "slug": "nodes/flow.try",
+      "kind": "node",
+      "product": "nodes",
+      "title": "Try / Catch",
+      "description": "定义错误处理的作用域。",
+      "url": "https://docs.sommatic.ai/zh/nodes/flow.try/",
+      "markdown": "https://docs.sommatic.ai/zh/nodes/flow.try.md"
+    },
+    {
+      "locale": "zh",
+      "slug": "workflows",
+      "kind": "guide",
+      "product": "workflows",
+      "title": "工作流",
+      "description": "工作流是一张带版本的节点图，触发器触发后由 Sommatic 逐个节点执行。你可以在 Studio 或 Git 中设计它，测试草稿、发布版本，并追踪每一次运行。",
+      "url": "https://docs.sommatic.ai/zh/workflows/",
+      "markdown": "https://docs.sommatic.ai/zh/workflows.md"
+    }
+  ]
+}

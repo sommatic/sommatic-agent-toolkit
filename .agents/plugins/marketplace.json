@@ -1,0 +1,20 @@
+{
+  "name": "sommatic",
+  "interface": {
+    "displayName": "Sommatic AI"
+  },
+  "plugins": [
+    {
+      "name": "sommatic",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

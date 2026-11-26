@@ -1,0 +1,17 @@
+# Docs MCP server for https://docs.sommatic.ai/mcp. No account_id or credentials here: `wrangler deploy` takes them
+# from the environment (CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN) or `wrangler login`.
+name = "sommatic-docs-mcp"
+main = "src/index.js"
+compatibility_date = "2026-11-20"
+workers_dev = false
+
+routes = [
+  { pattern = "docs.sommatic.ai/mcp", zone_name = "sommatic.ai" },
+  { pattern = "docs.sommatic.ai/mcp/*", zone_name = "sommatic.ai" },
+]
+
+[vars]
+DOCS_BASE_URL = "https://docs.sommatic.ai"
+
+[observability]
+enabled = true

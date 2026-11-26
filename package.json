@@ -1,0 +1,27 @@
+{
+  "name": "sommatic-agent-toolkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agent tools for Sommatic AI: the docs MCP server, the @sommatic/cli command line and plugins for Claude Code, Codex and Cursor.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "cli",
+    "mcp"
+  ],
+  "scripts": {
+    "test": "npm test --workspaces --if-present",
+    "test:plugins": "node --test \"test/*.test.js\"",
+    "check": "npm test && npm run test:plugins",
+    "sync:skills": "node scripts/sync-skills.mjs",
+    "mcp:dev": "npm run dev --workspace mcp",
+    "mcp:smoke": "npm run smoke --workspace mcp"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sommatic/sommatic-agent-toolkit.git"
+  }
+}

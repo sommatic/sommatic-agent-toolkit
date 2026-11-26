@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "sommatic-docs": {
+      "url": "https://docs.sommatic.ai/mcp"
+    }
+  }
+}

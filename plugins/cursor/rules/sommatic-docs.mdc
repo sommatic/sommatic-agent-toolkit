@@ -1,0 +1,11 @@
+---
+description: Use the Sommatic AI docs before writing Sommatic AI workflows, node configurations, expressions, Git Sync files or API calls.
+alwaysApply: false
+---
+
+When the task involves Sommatic AI (workflows, nodes, `{{ }}` expressions, Git Sync packages or the Sommatic AI API):
+
+- Look the answer up with the `sommatic-docs` MCP server: `search_docs`, then `read_page`; `get_node` for node slugs,
+  config fields and ports; `get_api_endpoint` for API calls; `get_git_sync_schema` for Git Sync files.
+- Never invent node slugs, config fields, expression variables or API paths. If the docs do not cover it, say so.
+- Cite the docs URL each tool returns.

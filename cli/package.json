@@ -1,0 +1,46 @@
+{
+  "name": "@sommatic/cli",
+  "version": "0.1.0",
+  "description": "Read the Sommatic AI docs from the terminal and set up Claude Code, Codex and Cursor to use them.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "sommatic": "./bin/sommatic.js"
+  },
+  "exports": {
+    ".": "./src/docs/index.js",
+    "./docs": "./src/docs/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "keywords": [
+    "sommatic",
+    "docs",
+    "mcp",
+    "claude-code",
+    "codex",
+    "cursor",
+    "agents"
+  ],
+  "homepage": "https://docs.sommatic.ai/en/agents/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sommatic/sommatic-agent-toolkit.git",
+    "directory": "cli"
+  },
+  "bugs": {
+    "url": "https://github.com/sommatic/sommatic-agent-toolkit/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
