@@ -29,6 +29,10 @@ Git is the source of truth. Each Sommatic AI installation reads one branch of th
   Schema: https://docs.sommatic.ai/schemas/git-sync/environment.schema.json
 - `templates/` and `.github/` folders are ignored.
 
+A new repository starts from the public template https://github.com/sommatic/sommatic-solutions-template ("Use this
+template", then `tools/setup-repo.sh` once): example packages that pass validation, `environments/dev.json` and
+`prod.json`, `tools/validate.py` and the CI workflows. If `AGENTS.md` exists in the repository, read it first.
+
 ## Tokens (resolved on sync, on the server)
 
 | Token | Value |
@@ -45,7 +49,9 @@ Git is the source of truth. Each Sommatic AI installation reads one branch of th
    (`resources`); the resource is created in Sommatic AI first to get its id.
 4. Work in a `feature/*` branch and open a pull request (feature → development → qa → main). Never push directly to
    the branches installations read.
-5. Validate every changed file against the JSON Schemas before opening the pull request.
+5. Validate every changed file against the JSON Schemas before opening the pull request. When the repository has
+   `tools/validate.py` (template), run `python3 tools/validate.py --json` and fix every error (`--fix` repairs format,
+   headers and runtime fields first).
 6. Deploy: `POST /platform-infrastructure/git-sync/preview` (writes nothing) → read every item; stop if any item has
    `unresolved` tokens or `exists: false` → `POST /platform-infrastructure/git-sync/apply` with
    `expected_commit` = the commit returned by preview, optionally `publish: true`.

@@ -49,11 +49,11 @@
       "name": "sommatic-git-sync",
       "description": "Use when a Sommatic AI workflow or knowledge resource lives in a Git repository (Git Sync): creating or changing packages, sommatic.json manifests, environments/<env>.json files and @@env / @@ref / @@secret tokens, validating them, and deploying through pull requests, preview and apply.",
       "url": "https://docs.sommatic.ai/.well-known/agent-skills/sommatic-git-sync/SKILL.md",
-      "digest": "sha256:9568dbf32bb79354a33e9cb04f62327cf107b447669a2d6b4d5c40309d554595",
+      "digest": "sha256:c060fab265459246a643a54597adf908bb476c69696d4b7f87f4ef19dfc17fd0",
       "files": [
         {
           "path": "SKILL.md",
-          "digest": "sha256:9568dbf32bb79354a33e9cb04f62327cf107b447669a2d6b4d5c40309d554595"
+          "digest": "sha256:c060fab265459246a643a54597adf908bb476c69696d4b7f87f4ef19dfc17fd0"
         }
       ]
     },
