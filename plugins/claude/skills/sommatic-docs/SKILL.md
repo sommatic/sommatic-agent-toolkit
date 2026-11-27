@@ -40,5 +40,5 @@ curl -s https://docs.sommatic.ai/es/git-sync/packages.md   # Spanish; zh for Sim
 - Never invent node slugs, config fields, ports, expression variables or endpoints: look them up first.
 - A node whose `status` is `partial` or `experimental` does not do everything its description promises; read its
   `statusNote` and do not rely on it in production.
-- When the Sommatic AI CLI or the docs MCP server is available (`npx @sommatic/cli docs <path>`,
-  `https://docs.sommatic.ai/mcp`), prefer them: they return the same Markdown.
+- If your agent has the docs MCP server (`https://docs.sommatic.ai/mcp`) or the CLI (`npx @sommatic/cli docs <path>`),
+  prefer them: they return the same Markdown and look up nodes, expressions and API operations directly.

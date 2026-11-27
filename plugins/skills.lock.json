@@ -17,11 +17,11 @@
       "name": "sommatic-docs",
       "description": "Use when you need to read, search or cite the Sommatic AI documentation (workflows, nodes, expressions, AI artifacts, human in the loop, apps, Git Sync, Command Center, SDKs, API). Prefer this over scraping docs.sommatic.ai HTML.",
       "url": "https://docs.sommatic.ai/.well-known/agent-skills/sommatic-docs/SKILL.md",
-      "digest": "sha256:ea3dde814ea4db160dccfeba9e612a1cf803252f8d84ec9d1264c9a4d4bab1fd",
+      "digest": "sha256:883957840868cf4d83c5ef27fd59982b8d5e88b8e3382f9a7bec9e27b4487729",
       "files": [
         {
           "path": "SKILL.md",
-          "digest": "sha256:ea3dde814ea4db160dccfeba9e612a1cf803252f8d84ec9d1264c9a4d4bab1fd"
+          "digest": "sha256:883957840868cf4d83c5ef27fd59982b8d5e88b8e3382f9a7bec9e27b4487729"
         }
       ]
     },
